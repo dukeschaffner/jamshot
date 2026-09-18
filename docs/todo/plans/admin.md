@@ -85,3 +85,13 @@ Existing Sterio analytics track:
 TODO:
 - add analytics graphs (reuse existing visualizer)
 - make sure outreach tracks who generated the link
+- admin bulk email sending/management
+- admin controls for granting subscription trials (including teams and camps)
+
+## Email marketing
+See `docs/todo/plans/email-martketing.md` — core implementation landed:
+- Admin UI under `/marketing` (campaigns, audiences, preview/test/send)
+- API `/api/admin/marketing` + public `/api/marketing/unsubscribe` + Resend webhook
+- `email_list` (renamed waitlist), saved audiences, campaign history + events
+- Async send via EventBridge → `sterio-marketing-campaigns` Lambda (inline in local/dev)
+- Provider abstraction: `EMAIL_PROVIDER=smtp|resend`
