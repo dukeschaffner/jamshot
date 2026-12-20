@@ -6,8 +6,8 @@ export const metadata = buildPageMetadata(
   {
     title: "How to Collaborate on Music Online Without Using the Same DAW",
     seo: {
-      metaTitle: "How to Collaborate on Music Online Between DAWs | Sterio.fm",
-      metaDescription: "Learn how to collaborate on music online when artists and producers use different DAWs, plugins, stems, and remote workflows.",
+      metaTitle: "How to Collaborate on Music Across Different DAWs | Sterio",
+      metaDescription: "Using different DAWs? Here's how to share ideas, swap stems and record new parts together without everyone switching to the same software.",
       ogImage: "https://cdn.sterio.fm/images/static/plugin.jpg",
       ogImageAlt: "Sterio Plugin loaded in a DAW for remote music collaboration",
       noIndex: false,
@@ -20,6 +20,7 @@ export default function Page() {
   return (
     <MarketingLayout>
       <MarketingArticle
+        cover="/marketing/studio-session.webp"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Remote sessions"
