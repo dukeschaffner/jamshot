@@ -20,7 +20,7 @@ const faq = [
   ['Is Sterio free?', 'Yes. With a free account you can post tracks, add layers, use the Sterio Plugin, and start up to 2 private projects with up to 5 collaborators each. Paid plans add private tracks, more projects and storage, version history and file export.'],
   ['Do I need a finished song?', 'No. A beat, riff, scratch vocal or rough demo is enough to start a collaboration.'],
   ['Do I need a DAW or special equipment?', "No. Sterio runs in your browser, so any mic works, even the one on your phone or laptop. If you'd rather use your DAW, the Sterio Plugin brings tracks right into your session."],
-  ['Which DAWs does the Sterio Plugin work with?', 'Logic Pro, Ableton Live, Pro Tools, FL Studio and GarageBand. The plugin is available for macOS and Windows. GarageBand is macOS-only. The plugin is free for everyone.'],
+  ['Which DAWs does the Sterio Plugin work with?', 'Any DAW that supports AU or VST3 plugins, including Logic Pro, Ableton Live, FL Studio and GarageBand. The plugin is available for macOS (AU and VST3) and Windows (VST3). GarageBand is macOS-only. The plugin is free for everyone.'],
   ['Can I collaborate privately with just my friends?', "Yes. Projects are private and invite-only, and the free plan includes 2. If you're a band or a regular crew, a Team plan gives everyone a shared space for tracks, projects and folders."],
   ['Does Sterio handle credits and splits?', "Sterio is all about the making part, so credits and splits are up to you and your collaborators. If a collab turns into something you want to release, have a quick chat about who did what and put it in writing. A simple split sheet makes it easy."],
 ];
@@ -35,11 +35,10 @@ export default function HomePage() {
   ]} />
   <MarketingHero eyebrow="For musicians, artists and producers" headline="Online music collaboration for musicians, producers and artists."
     subhead="Post a beat, riff, vocal or rough demo and let other musicians record layers on top. Or find someone else's idea, hit Collab, and add your own. It all runs in your browser, so any mic works, even the one on your phone or laptop."
-    phoneMockProps={{uploadHref:'/upload',trackHref:'/track/432c763c-c51a-43af-9a7b-5dd14090b623'}}
     actions={[{label:'Start Creating Free',href:'/register',variant:'primary'},{label:'Browse Tracks',href:'/feed',variant:'secondary'}]}
     stats={[{highlight:'Free',label:'to start'},{highlight:'Runs',label:'in your browser'},{highlight:'DAW plugin',label:'optional'}]} />
   <MarketingPluginHero headingLevel="h2" eyebrow="Keep your workflow" headline="Record inside your DAW with the Sterio Plugin"
-    subhead="Load the free Sterio Plugin into your session and it plays your liked tracks in sync, so you can record your layer with your own gear and all your favorite plugins. Works with Logic Pro, Ableton Live, Pro Tools, FL Studio and GarageBand."
+    subhead="Load the free Sterio Plugin into your session and it plays your liked tracks in sync, so you can record your layer with your own gear and all your favorite plugins. Works with Logic Pro, Ableton Live, FL Studio, GarageBand and any DAW that supports AU or VST3."
     image="https://cdn.sterio.fm/images/static/plugin.jpg" imageAlt="Sterio Plugin loaded in a DAW" caption="Available for macOS and Windows." captionLabel=""
     actions={[{label:'Explore the Plugin',href:'/plugin',variant:'primary'},{label:'Learn How It Works',href:'/plugin#how-plugin-works',variant:'secondary'}]} />
   <section className={styles.videoSection} id="how-it-works"><div><p className={styles.eyebrow}>How it works</p><h2>See how Sterio works</h2>
@@ -53,7 +52,7 @@ export default function HomePage() {
   ].map(([h,p,Icon])=><article className={`${styles.card} ${styles.audienceCard}`} key={h}><span className={styles.cardIcon}><Icon aria-hidden="true" size={24} strokeWidth={1.8} /></span><h3>{h}</h3><p>{p}</p></article>)}</div></section>
   <section className={styles.story}><img src="/images/duke-sterio.webp" alt="Duke, founder of Sterio, in a recording studio with guitars and an amp behind him." loading="lazy" /><div><h2>Why we built Sterio</h2>
     <p>Duke grew up making music with his brother and a friend. After college everyone moved in different directions, and the music slowed down. They tried online DAWs, but every session started with setup: projects, invites, files. By the time it was ready, the spark was gone.</p>
-    <p>So he built what he wished they'd had. A place where the idea is already moving and anyone can jump in. More like walking into a jam than scheduling a meeting.</p><Link href="/about">Read the full story</Link></div></section>
+    <p>So he built what he wished they&apos;d had. A place where the idea is already moving and anyone can jump in. More like walking into a jam than scheduling a meeting.</p><Link href="/about">Read the full story</Link></div></section>
   <section className={styles.band}><h2>Who Sterio is for</h2><div className={styles.grid4}>{[
     ['Songwriters',"Voice memos piling up? Post the idea and let other musicians fill in what it's missing.",PenLine],
     ['Producers','Need a vocalist, a guitar part or live drums on your beat? Post it and see who jumps in.',SlidersHorizontal],

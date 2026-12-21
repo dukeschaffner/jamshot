@@ -14,7 +14,7 @@ export const metadata = buildPageMetadata(
     title: "Sterio Plugin",
     seo: {
       metaTitle: "Free DAW Plugin for Online Music Collaboration | Sterio",
-      metaDescription: "Play Sterio tracks in sync inside Logic Pro, Ableton, Pro Tools, FL Studio or GarageBand and record your layer with your own plugins. Free on Mac and Windows.",
+      metaDescription: "Play Sterio tracks in sync inside Logic Pro, Ableton, FL Studio, GarageBand or any AU/VST3 DAW and record your layer with your own plugins. Free on Mac and Windows.",
       ogImage: "https://cdn.sterio.fm/images/static/plugin.jpg",
       ogImageAlt: "Sterio Plugin loaded on an instrument track inside a DAW",
       noIndex: false,

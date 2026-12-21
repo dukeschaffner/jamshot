@@ -3,9 +3,17 @@ import MarketingLayout from '@/components/marketing/MarketingLayout';
 import PricingPlans from '@/components/marketing/PricingPlans';
 import MarketingStructuredData from '@/components/marketing/sections/MarketingStructuredData';
 import { buildPageMetadata } from '@/lib/marketing/constants';
+import { SUBSCRIPTION_PLANS, TEAM_PLANS } from '@sterio/subscription-utils';
 import styles from '@/components/marketing/MarketingRefresh.module.css';
 
-export const metadata = buildPageMetadata({title:'Pricing',seo:{metaTitle:"Pricing | Sterio",metaDescription:"Start free with unlimited track posts, the Sterio Plugin and 2 private projects. Paid plans from $4.99/month add private tracks, more projects and storage.",ogImage:'https://cdn.sterio.fm/images/static/meta-link-logo.png'}}, 'pricing');
+const offers = [
+  ...Object.values(SUBSCRIPTION_PLANS).map((plan) => ({ name: plan.name, price: plan.price })),
+  ...Object.values(TEAM_PLANS)
+    .filter((plan) => plan.price != null)
+    .map((plan) => ({ name: `Team ${plan.max_users}`, price: plan.price })),
+].map(({ name, price }) => ({ '@type': 'Offer', name, price, priceCurrency: 'USD' }));
+
+export const metadata = buildPageMetadata({title:'Pricing',seo:{metaTitle:"Pricing | Sterio",metaDescription:"Start free with public track posts, the Sterio Plugin and 2 private projects. Paid plans from $4.99/month add private tracks, more uploads, more projects and storage.",ogImage:'https://cdn.sterio.fm/images/static/meta-link-logo.png'}}, 'pricing');
 const faq = [
   ['Is Sterio free?', 'Yes. With a free account you can post tracks, add layers, use the Sterio Plugin, and start up to 2 private projects with up to 5 collaborators each.'],
   ['Do I need a paid plan to use the Sterio Plugin?', 'No. The plugin is free on every plan.'],
@@ -17,8 +25,8 @@ const faq = [
   ['Is there a free trial?', "The Free plan lets you explore Sterio's core features. You can upgrade to a paid plan anytime to unlock additional features."],
 ];
 export default function PricingPage() {
-  return <MarketingLayout><MarketingStructuredData id="pricing-schema" data={[{'@context':'https://schema.org','@type':'Product',name:'Sterio',offers:[['Free',0],['Basic',4.99],['Premium',12.99],['Team 5',29],['Team 10',49],['Team 25',99],['Team 50',199],['Team 100',299]].map(([name,price])=>({'@type':'Offer',name,price,priceCurrency:'USD'}))},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} />
-    <div className={styles.pricingPage}><header className={styles.pricingHeader}><p className={styles.eyebrow}>Make music together</p><h1>Sterio pricing</h1><p>Make music together for free. Upgrade for private tracks, more projects and more storage, and help support Sterio while it's in beta.</p></header>
+  return <MarketingLayout><MarketingStructuredData id="pricing-schema" data={[{'@context':'https://schema.org','@type':'Product',name:'Sterio',offers},{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))}]} />
+    <div className={styles.pricingPage}><header className={styles.pricingHeader}><p className={styles.eyebrow}>Make music together</p><h1>Sterio pricing</h1><p>Make music together for free. Upgrade for private tracks, more projects and more storage, and help support Sterio while it&apos;s in beta.</p></header>
       <PricingPlans />
       <section className={styles.beta}><h2>Why support Sterio during beta?</h2><p>Sterio is still being built, and the people using it are shaping what it becomes. Paid plans keep the lights on, fund new features, and get you a Beta Supporter badge so everyone knows you were here early.</p></section>
       <section className={styles.faqSection}><h2>Pricing questions</h2><div className={styles.faq}>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div></section>

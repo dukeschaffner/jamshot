@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MarketingAuthAction from '@/components/marketing/MarketingAuthAction';
+import MarketingSocialLinks from '@/components/marketing/MarketingSocialLinks';
 import { resolveMarketingAsset } from '@/lib/marketing/constants';
 import styles from '../MarketingSite.module.css';
 
@@ -63,13 +64,16 @@ export default function MarketingCardGrid({
                 <h3>{card.title}</h3>
                 {card.role && <p className={styles.role}>{card.role}</p>}
                 {card.text && <p>{card.text}</p>}
-                {card.links && <div className={styles.socialLinks}>
-                  {card.links.map(({ platform, href, icon: Icon }) => (
-                    <a key={platform} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${card.title} on ${platform}`} title={`${card.title} on ${platform}`}>
-                      <Icon size={18} aria-hidden="true" />
-                    </a>
-                  ))}
-                </div>}
+                {card.links && (
+                  <MarketingSocialLinks
+                    name={card.title}
+                    links={card.links.map(({ platform, href, icon: Icon }) => ({
+                      platform,
+                      href,
+                      icon: <Icon size={18} aria-hidden="true" />,
+                    }))}
+                  />
+                )}
               </article>
             );
           }

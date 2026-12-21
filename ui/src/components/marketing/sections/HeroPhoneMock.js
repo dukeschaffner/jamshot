@@ -5,31 +5,35 @@ import Link from 'next/link';
 import { Pause, Play, Upload } from 'lucide-react';
 import { trackApi } from '@/lib/api';
 import { useAudio } from '@/lib/AudioContext';
+import { logger } from '@/lib/logger';
+import { FEATURED_TRACK_GUID } from '@/lib/marketing/constants';
 import styles from '../MarketingSite.module.css';
 
 export default function HeroPhoneMock({
   uploadHref = '/upload',
-  trackHref = '/track/432c763c-c51a-43af-9a7b-5dd14090b623',
-  addTakeHref = trackHref,
+  trackGuid = FEATURED_TRACK_GUID,
 }) {
+  const trackHref = `/track/${trackGuid}`;
   const { currentTrack, isPlaying, playTrack, togglePlayPause } = useAudio();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
-  const active = currentTrack?.guid === '432c763c-c51a-43af-9a7b-5dd14090b623' && isPlaying;
+  const isCurrentTrack = currentTrack?.guid === trackGuid;
+  const active = isCurrentTrack && isPlaying;
 
   async function handlePlay() {
-    if (currentTrack?.guid === '432c763c-c51a-43af-9a7b-5dd14090b623') {
+    if (isCurrentTrack) {
       togglePlayPause();
       return;
     }
     setLoading(true);
     setError(false);
     try {
-      const response = await trackApi.getTrack('432c763c-c51a-43af-9a7b-5dd14090b623');
+      const response = await trackApi.getTrack(trackGuid);
       const track = Array.isArray(response.data) ? response.data[0] : response.data;
       if (!track?.id) throw new Error('Track unavailable');
       playTrack(track, []);
-    } catch {
+    } catch (err) {
+      logger.error('Failed to play featured marketing track', err);
       setError(true);
     } finally {
       setLoading(false);
@@ -62,7 +66,7 @@ export default function HeroPhoneMock({
           <button type="button" className={styles.iconButton} onClick={handlePlay} disabled={loading} aria-label={active ? 'Pause clean guitar echoes' : 'Play clean guitar echoes'}>
             {active ? <Pause aria-hidden="true" size={18} fill="currentColor" /> : <Play aria-hidden="true" size={18} fill="currentColor" />}
           </button>
-          <Link className={styles.takeButton} href={addTakeHref}>
+          <Link className={styles.takeButton} href={trackHref}>
             Add Your Take
           </Link>
         </div>

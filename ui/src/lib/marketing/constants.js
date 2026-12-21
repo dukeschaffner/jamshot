@@ -62,6 +62,9 @@ export const MARKETING_FOOTER = [
   { href: '/terms', label: 'Terms of Service' },
 ]
 
+/** Track featured in the homepage hero mock (robstone's "clean guitar echoes"); must stay public. */
+export const FEATURED_TRACK_GUID = '432c763c-c51a-43af-9a7b-5dd14090b623'
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sterio.fm'
 
 export function resolveMarketingAsset(path) {

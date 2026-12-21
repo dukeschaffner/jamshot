@@ -59,7 +59,7 @@ export default function Page() {
           image="/marketing/studio-collaboration.webp" imageAlt="Musicians working together in a recording studio"
         />
         <MarketingStory image="/images/duke-sterio.webp" imageAlt="Duke, founder of Sterio" heading="Why I built Sterio">
-          <p>I grew up writing and recording music with my brother and one of our friends. Through high school and college, that's just what we did. Then everyone graduated and moved in different directions, and the music slowed down. Nobody lost interest. Our schedules just stopped lining up.</p>
+          <p>I grew up writing and recording music with my brother and one of our friends. Through high school and college, that&apos;s just what we did. Then everyone graduated and moved in different directions, and the music slowed down. Nobody lost interest. Our schedules just stopped lining up.</p>
           <p>We tried online collaborative DAWs, but every session started with setup. Make a project, organize the files, invite everyone in, then stare at an empty timeline with nothing to react to. The spark was gone before anyone played a note.</p>
           <p>Meanwhile I had a hard drive full of unfinished demos. I loved capturing that first idea way more than turning every song into a full release with artwork, videos and a rollout plan.</p>
           <p>So I built Sterio to feel like jamming again. Post the idea, let someone add the next layer, and keep the music moving before the inspiration fades.</p>
