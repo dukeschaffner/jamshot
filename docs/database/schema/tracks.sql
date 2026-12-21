@@ -21,6 +21,7 @@ CREATE TABLE tracks (
   allow_download BOOLEAN NOT NULL DEFAULT TRUE,
   is_competition_entry BOOLEAN NOT NULL DEFAULT FALSE,
   competition_id INT REFERENCES competitions(id) ON DELETE SET NULL, -- used to indicate both competition entries and hosted competitions
+  mix_gains JSONB, -- { stems: [{ track_id, gain, order, regions? }] } used to render the combined mix
   processing_status TEXT DEFAULT 'completed' CHECK (processing_status IN ('pending', 'processing', 'completed', 'failed', 'waiting_for_approval', 'rejected')),
   processing_error TEXT,
   rejection_reason TEXT,

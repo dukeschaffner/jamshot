@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import { cors } from 'hono/cors';
 import { auth } from '../auth.js';
+import { getAuthApiBaseUrl } from './config/authBaseUrl.js';
 
 // Helper function to get stage prefix based on environment (matching Express setup)
 const getStagePrefix = () => {
@@ -25,9 +26,7 @@ const stagePrefix = getStagePrefix();
  * is not already part of the configured auth base path.
  */
 const getConfiguredAuthBasePath = () => {
-  const baseUrl = process.env.NODE_ENV === 'dev'
-    ? 'http://localhost:5002/api'
-    : process.env.API_URL;
+  const baseUrl = getAuthApiBaseUrl();
   try {
     return new URL(`${baseUrl}/auth`).pathname.replace(/\/$/, '') || '/api/auth';
   } catch {

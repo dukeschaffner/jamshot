@@ -16,6 +16,12 @@
 
 # testing
 /coverage
+/test-results/
+/playwright-report/
+
+# build-in-worktree: evidence (screenshots/videos) and per-worktree runtime state
+/docs/evidence/
+/.wt/
 
 # next.js
 ui/.next/

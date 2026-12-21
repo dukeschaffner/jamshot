@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pacific Afterglow · Live on Sterio</title>
+  <link rel="icon" href="coast.svg">
+  <link rel="stylesheet" href="session.css">
+  <link rel="stylesheet" href="mixer.css">
+  <script defer src="art.js"></script>
+  <script defer src="loops.js"></script>
+  <script defer src="session.js"></script>
+  <script defer src="views.js"></script>
+  <script defer src="explore.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap row">
+      <div class="brand">sterio<small>beta</small></div>
+      <span class="divider"></span>
+      <strong class="row" id="room"></strong>
+      <div class="grow"></div>
+      <nav class="views row" aria-label="Preview session state">
+        <span>Preview</span>
+        <a href="#live">Live</a>
+        <a href="#ended">Stream ended</a>
+        <a href="#session">No stream</a>
+      </nav>
+      <button data-act="help" class="circle" aria-label="Session guide"></button>
+      <button data-act="share" class="pill" id="share"></button>
+      <button data-act="profile" data-id="me" aria-label="Your profile" id="user"></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro row" aria-label="Session details">
+      <img src="coast.svg" width="88" height="88" alt="A sunset over the Pacific">
+      <div class="grow">
+        <div class="row title"><h1>Pacific Afterglow</h1><span id="status"></span></div>
+        <div class="byline row" id="host"></div>
+      </div>
+      <div class="specs" id="specs"></div>
+    </section>
+    <nav class="mobile" id="mobile" aria-label="Session panels"></nav>
+    <div class="workspace" data-panel="listen">
+      <section class="card deck" id="deck" aria-label="Player and mixer"></section>
+      <section class="card explorer" aria-label="Explore">
+        <div class="bar row">
+          <h2>Explore</h2>
+          <div id="tabs" class="tabs"></div>
+          <div class="grow"></div>
+          <label class="search"><span id="lens"></span>
+            <input type="search" id="query" aria-label="Search session" placeholder="Search session">
+          </label>
+        </div>
+        <div id="filters"></div>
+        <div id="results"></div>
+      </section>
+      <aside class="card" aria-label="Session activity">
+        <div class="tabs" id="socialTabs"></div>
+        <div id="feed"></div>
+      </aside>
+    </div>
+  </main>
+  <div id="dock"></div>
+  <div id="toast" role="status"></div>
+  <dialog id="dialog" aria-labelledby="heading"></dialog>
+</body>
+</html>

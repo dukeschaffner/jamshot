@@ -161,3 +161,6 @@ void SterioPluginEditor::showDebugConsole()
     options.content->setSize(600, 400);
     options.launchAsync();
 }
+
+
+

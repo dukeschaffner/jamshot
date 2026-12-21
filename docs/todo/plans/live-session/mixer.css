@@ -1,0 +1,91 @@
+.deck { grid-area: player; overflow: hidden }
+.playing-name { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+.switch { background: #f2f3f3; padding: 4px; border-radius: 28px; gap: 0 }
+.switch button { font-size: 14px; padding: 8px 15px; font-weight: 600; color: var(--soft); border-radius: 22px }
+.switch button:hover { color: black }
+.switch .on { color: var(--text); background: white; box-shadow: 0 1px 5px #0002 }
+.switch .on svg { color: var(--green) }
+body:has(.live) .switch .on:first-child svg { color: #db3e50 }
+.tracks {
+  --credit: 184px;
+  --tools: 34px;
+  --gap: 15px;
+  position: relative;
+  margin: 4px var(--pad) 10px;
+}
+.tracks.editing { --tools: 200px }
+.stem {
+  display: grid; align-items: center; gap: var(--gap);
+  grid-template-columns: var(--credit) minmax(0,1fr) var(--tools);
+  padding: 8px 0;
+}
+.credit { justify-content: start; text-align: left; gap: 12px }
+.credit span,.credit b { min-width: 0; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+.credit:hover b { text-decoration: underline }
+.wave {
+  height: 52px; position: relative; overflow: hidden;
+  color: var(--part); border-radius: 6px;
+  background-color: color-mix(in srgb, var(--part) 9%, white);
+  background-image: linear-gradient(90deg, #0000000d 1px, transparent 1px);
+  background-size: 12.5% 100%;
+}
+.wave svg { position: absolute; top: 7%; width: 100%; height: 86% }
+.wave svg:first-child { opacity: .66 }
+.wave svg:nth-child(2) { clip-path: inset(0 calc(100% - var(--progress)) 0 0) }
+.wave input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; opacity: 0 }
+.wave:focus-within { outline: 2px solid var(--part) }
+.quiet .wave,.quiet .credit { opacity: .4 }
+.cursor {
+  position: absolute; pointer-events: none; top: 2px; bottom: 2px; width: 2px; border-radius: 1px; background: #363b3a;
+  left: calc(var(--credit) + var(--gap) + (100% - var(--credit) - var(--tools) - 2 * var(--gap)) * var(--progress-num, 0));
+}
+.cursor:before { content:''; display:block; width: 8px; height: 8px; margin-left:-3px; border-radius: 2px 2px 5px 5px; background: inherit }
+.tools { gap: 3px; justify-content: flex-end }
+.tools button { font-size: 12px; color: #565b59; font-weight: 600; border-radius: 6px; width: 28px; height: 30px }
+.tools button:nth-child(-n+2) { border: 1px solid #dedede }
+.tools button.lit { color: #222; background: var(--rustic-pink-light); border-color: transparent }
+.tools button.lit:nth-child(2) { background: var(--seafoam-light) }
+input[type=range] { height: 4px; accent-color: #478b70; cursor: pointer }
+.wave input[type=range] { height: 100% }
+.gain { width: 66px }
+.editbar { margin: 0 var(--pad) 10px }
+.transport { border-top: 1px solid var(--line); padding: 17px var(--pad); gap: 10px }
+.time { margin: 0 4px; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--soft); gap: 6px }
+.time b { color: var(--text) }
+.time svg { margin-left: 4px }
+.volume { gap: 0 }
+#volume { width: 75px; accent-color: #474b4a }
+@media (min-width: 901px) and (max-width: 1100px), (max-width: 680px) {
+  .tracks { --credit: 152px; --gap: 9px }
+  .credit { gap: 8px; font-size: 14px }
+  .volume #volume { display: none }
+  .transport { gap: 6px }
+  .transport .pill { padding: 10px 13px }
+}
+@media (max-width: 600px) {
+  .deck .bar { min-height: 64px; gap: 4px }
+  .switch button { padding: 7px 10px; font-size: 12px; gap: 4px }
+  .tracks { --credit: 142px; --gap: 5px; --tools: 26px }
+  .credit { gap: 7px; font-size: 13px }
+  .credit svg { width: 32px; height: 32px }
+  .credit small { font-size: 12px }
+  .stem { padding: 7px 0 }
+  .stem>.circle { width: 26px }
+  .wave { height: 44px }
+  .tracks.editing { --tools: 0px }
+  .editing .stem { grid-template-columns: var(--credit) 1fr }
+  .editing .cursor { display: none }
+  .tools { grid-column: 1 / -1; justify-content: space-between; gap: 8px }
+  .gain { flex: 1 }
+  .transport { flex-wrap: wrap; gap: 10px }
+  .transport .pill { flex: 1; min-width: 43% }
+  .volume #volume { display: block; width: 55px }
+  .transport .grow { display: none }
+  .volume { margin-left: auto }
+  .editbar .text { font-size: 13px }
+}
+@media (max-width: 400px) {
+  .switch svg, .time svg { display: none }
+  .deck h2 { font-size: 16px }
+  .volume #volume { width: 35px }
+}

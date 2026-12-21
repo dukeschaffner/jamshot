@@ -1,8 +1,8 @@
 -- Create competitions table
 CREATE TABLE competitions (
   id SERIAL PRIMARY KEY,
-  startdate TIMESTAMP NOT NULL,
-  enddate TIMESTAMP NOT NULL,
+  startdate TIMESTAMPTZ NOT NULL,
+  enddate TIMESTAMPTZ NOT NULL,
   track_id INT REFERENCES tracks(id) ON DELETE CASCADE NOT NULL,
   title VARCHAR(255), -- Used for sponsored competitions only
   description TEXT, -- Used for sponsored competitions only
@@ -17,7 +17,8 @@ CREATE TABLE competitions (
   winner_id TEXT REFERENCES users(id) ON DELETE SET NULL,
   backup_winner_id TEXT REFERENCES users(id) ON DELETE SET NULL, -- Determined at competition end if not automated
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  creation_fee_paid BOOLEAN NOT NULL DEFAULT FALSE
 );
 
 -- Add indexes for competitions table

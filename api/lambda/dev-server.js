@@ -5,16 +5,17 @@ import honoApp from './src/hono-api.js';
 import expressApp from './src/express-api.js';
 import { serve } from '@hono/node-server'
 
-const PORT = process.env.PORT || 5001;
+const PORT = Number(process.env.PORT || 5001);
+const AUTH_PORT = Number(process.env.AUTH_PORT || 5002);
 
 
 serve({
   fetch: honoApp.fetch,
-  port: 5002,
+  port: AUTH_PORT,
 });
 
-expressApp.listen(5001, () => {
-  console.log('Express server running on port 5001');
+expressApp.listen(PORT, () => {
+  console.log(`Express server running on port ${PORT} (auth on ${AUTH_PORT})`);
 });
 
 

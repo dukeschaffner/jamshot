@@ -1,0 +1,398 @@
+---
+description: when creating playwright tests
+alwaysApply: false
+---
+# Playwright Testing Standards
+
+## Core Philosophy
+
+Playwright tests exist to verify that important application functionality works from the perspective of a real user.
+
+They should provide confidence that the application works correctly across its UI, frontend logic, backend APIs, authentication, and persistence layers.
+
+**Optimize for meaningful workflow coverage, not test quantity or code coverage.**
+
+Do not create an end-to-end test for every feature, component, page, or code change.
+
+A small collection of reliable tests covering critical user journeys is preferable to a large collection of brittle tests that provide little additional confidence.
+
+## 1. Decide What Deserves an E2E Test
+
+Before writing a Playwright test, identify the user-facing behavior that needs protection.
+
+Prioritize:
+
+- Critical user journeys.
+- Authentication and authorization workflows.
+- Important create, read, update, and delete operations.
+- Multi-step workflows involving multiple application components.
+- Interactions that depend on frontend/backend integration.
+- Important form validation and submission behavior.
+- Permissions and restrictions that must be enforced through the UI.
+- Data persistence and consistency across navigation or reloads.
+- High-impact regression bugs.
+- Workflows that have historically been unreliable.
+
+Generally avoid:
+
+- Testing every individual UI component.
+- Testing simple visual elements that have no meaningful behavior.
+- Repeating unit tests through a browser.
+- Testing every possible combination of form inputs.
+- Testing trivial navigation links without a meaningful workflow.
+- Creating tests merely because a new page or feature was added.
+- Duplicating coverage already provided by stronger integration tests.
+
+Before adding a test, ask:
+
+1. What realistic user-facing failure would this catch?
+2. Is this behavior important enough to justify browser-level testing?
+3. Does the test validate something that lower-level tests cannot adequately establish?
+4. Would this test catch a meaningful regression?
+
+If there is no compelling reason, do not create the test.
+
+## 2. Test Real User Behavior
+
+Tests should interact with the application as a user would.
+
+Prefer:
+- Navigating through actual application routes.
+- Clicking visible buttons and links.
+- Filling out actual forms.
+- Interacting with dialogs, menus, and other controls.
+- Verifying visible feedback and resulting application state.
+- Verifying that user actions produce the expected persisted results.
+- Reloading or navigating away and back when persistence matters.
+
+Avoid:
+- Calling internal application functions directly.
+- Manipulating React state or other framework internals.
+- Reading internal variables to determine whether an operation succeeded.
+- Bypassing the UI to perform the operation being tested.
+- Using implementation-specific selectors when user-facing selectors are available.
+
+A test should generally exercise the same interface and interaction path that a real user would use.
+
+## 3. Assertions Must Verify Meaningful Outcomes
+
+Every test must verify that the intended user-facing behavior actually occurred.
+
+Bad:
+
+```javascript
+await page.getByRole('button', { name: 'Save' }).click();
+await expect(page.locator('.success')).toBeVisible();
+```
+
+This is insufficient if the success indicator can appear without the data actually being saved.
+
+Better:
+
+```javascript
+await page.getByRole('button', { name: 'Save' }).click();
+
+await expect(page.getByText('Changes saved')).toBeVisible();
+
+await page.reload();
+
+await expect(page.getByLabel('Project name')).toHaveValue('My Project');
+```
+
+The example should be adapted to the actual application and its requirements.
+
+Where appropriate, verify:
+
+- The expected information appears.
+- The correct state transition occurs.
+- The resulting data persists.
+- Invalid operations are rejected.
+- Unauthorized users cannot perform restricted actions.
+- Failed operations do not produce unintended side effects.
+- The application provides appropriate feedback.
+
+Do not settle for checking that a button can be clicked or that a page renders without throwing an exception.
+
+## 4. Use Reliable Locators
+
+Use locators in this general order of preference:
+
+1. Accessible roles and names (`getByRole`).
+2. Labels (`getByLabel`).
+3. Placeholder text (`getByPlaceholder`).
+4. Visible text (`getByText`).
+5. Explicit test IDs (`getByTestId`).
+6. CSS selectors or XPath only when necessary.
+
+Examples:
+
+```javascript
+page.getByRole('button', { name: 'Create project' });
+
+page.getByLabel('Project name');
+
+page.getByRole('dialog');
+
+page.getByTestId('audio-waveform');
+```
+
+Guidelines:
+
+- Prefer locators that reflect how users perceive the interface.
+- Use accessible names and labels whenever practical.
+- Use test IDs for complex elements that lack meaningful accessible identifiers.
+- Avoid selectors based on CSS classes, DOM hierarchy, generated IDs, or styling.
+- Avoid positional selectors such as `nth(3)` unless position is itself part of the intended behavior.
+- Ensure locators uniquely identify the intended element.
+- Do not introduce test IDs indiscriminately when a semantic locator already works.
+
+If an element is difficult to locate through accessible semantics, consider whether the application has an accessibility or markup problem worth fixing.
+
+## 5. Avoid Timing-Based Tests
+
+Never use arbitrary delays to make tests pass.
+
+Avoid:
+
+```javascript
+await page.waitForTimeout(3000);
+```
+
+Avoid relying on fixed timing assumptions about:
+
+- API response durations.
+- Animations.
+- Page rendering.
+- Database operations.
+- Background processing.
+- Audio processing.
+
+Instead, wait for the expected condition:
+
+```javascript
+await expect(
+  page.getByText('Project created')
+).toBeVisible();
+```
+
+Or wait for a meaningful navigation, response, or state transition when appropriate.
+
+Use Playwright's built-in auto-waiting and web-first assertions.
+
+Do not use `networkidle` as a universal indication that an application is ready. Applications with polling, analytics, streaming, or persistent connections may never reach that state.
+
+Use explicit readiness conditions that represent actual application behavior.
+
+## 6. Test Isolation and Data Management
+
+Every test must be independently executable.
+
+Tests must not depend on:
+- Another test having run first.
+- Existing records in a shared database.
+- A particular execution order.
+- A previous test's browser state.
+- Shared mutable application state.
+- Uncontrolled external services.
+
+Guidelines:
+
+- Create or provision the data required by each test.
+- Use unique identifiers where concurrent tests could conflict.
+- Clean up test-created data when appropriate.
+- Avoid deleting shared or production data.
+- Keep authentication state isolated.
+- Ensure tests can run in parallel without interfering with one another.
+- Prefer deterministic test fixtures and seeded data.
+
+Use Playwright fixtures and setup/teardown mechanisms where they meaningfully reduce duplication.
+
+Do not create overly complicated test infrastructure for a small test suite.
+
+## 7. Backend and Network Interaction
+
+Choose deliberately whether a test should use the real backend or mock external dependencies.
+
+Prefer the real application backend when testing:
+
+- Data creation and persistence.
+- Authentication and authorization.
+- Database-backed workflows.
+- API integration.
+- Important application functionality.
+
+Use network interception and mocked responses when testing:
+
+- External third-party services.
+- Unavailable or nondeterministic dependencies.
+- Specific error conditions that are difficult to reproduce.
+- Rare network failures.
+- UI behavior that is intentionally being tested independently of the backend.
+
+Important:
+
+- Do not mock your own backend in tests intended to verify frontend/backend integration.
+- Do not mock the behavior that the test is supposed to validate.
+- Do not replace all API responses with fabricated fixtures simply to make tests easier.
+- When mocking, ensure fixtures accurately represent the real API contract.
+- Prefer testing important error paths through realistic responses.
+
+A test that mocks the entire backend cannot establish that the application actually works end to end.
+
+## 8. Authentication and Authorization
+
+Authentication tests should cover meaningful user-facing workflows.
+
+Examples:
+- An unauthenticated user is redirected or prompted to authenticate when required.
+- A successfully authenticated user can access permitted functionality.
+- An expired or invalid session is handled correctly.
+- Users cannot access another user's private resources.
+- Restricted actions are rejected.
+
+For efficiency, use authenticated browser storage state or reusable setup fixtures when testing workflows that do not specifically concern authentication.
+
+However:
+- Never commit real credentials, tokens, or session cookies.
+- Use dedicated test accounts and environments.
+- Do not bypass authentication when authentication or authorization is the behavior being tested.
+- Do not assume that hiding a UI element proves the backend enforces authorization.
+
+## 9. Keep Tests Focused
+
+Each test should represent one coherent user-facing behavior or workflow.
+
+Avoid combining unrelated scenarios into enormous tests.
+
+Prefer:
+
+- One test for creating a project.
+- One test for editing a project.
+- One test for deleting a project.
+- One test for unauthorized project access.
+
+Avoid creating a single test that exercises every feature in an application.
+
+However, do not fragment a naturally connected user workflow into dozens of tiny tests that provide no independent value.
+
+Use `test.step()` for meaningful stages within longer workflows where it improves readability and debugging.
+
+## 10. Reliability and Flakiness
+
+A test that passes intermittently is not reliable coverage.
+
+When a test fails:
+
+1. Determine whether the failure is caused by an application defect, test defect, environmental issue, or genuine timing problem.
+2. Inspect the error, locator logs, network activity, and trace.
+3. Reproduce the failure when possible.
+4. Fix the underlying cause.
+5. Rerun the test independently and as part of the relevant suite.
+
+Never:
+
+- Add arbitrary sleeps to suppress failures.
+- Increase timeouts without understanding the cause.
+- Add retries as a substitute for fixing flakiness.
+- Weaken assertions to make tests pass.
+- Silently skip failing tests.
+- Treat a test that passes only on retry as fully reliable.
+
+Retries may be used in CI to help identify intermittent failures, but flaky tests must still be investigated and resolved.
+
+## 11. Browser and Visual Testing
+
+Use browser coverage proportionate to the application's supported browser requirements.
+
+Do not automatically run every test against every browser unless there is a meaningful compatibility reason.
+
+Prioritize:
+- The primary supported browser.
+- Critical browser-specific behavior.
+- Important responsive layouts.
+- Browser-specific functionality that could break user workflows.
+
+Use screenshot comparisons or visual regression testing selectively for UI areas where visual correctness is important.
+
+Do not create screenshots for every page and every interaction.
+
+Avoid brittle screenshot assertions that fail because of insignificant rendering differences, dynamic content, timestamps, or animation.
+
+Visual regression tests should be deterministic and have a clear purpose.
+
+## 12. Debugging and Diagnostics
+
+When configuring or using Playwright:
+
+- Preserve useful failure output.
+- Enable traces on the first retry in CI where supported.
+- Capture screenshots and video selectively when they help diagnose failures.
+- Use the Playwright HTML report.
+- Prefer investigating failures through traces rather than guessing.
+
+Do not enable expensive tracing or video recording for every successful test without a specific reason.
+
+A failure should provide enough information to understand what the user would have experienced.
+
+## 13. Avoid Overengineering
+
+Do not build a large browser-testing framework for a small number of tests.
+
+- Reuse existing configuration and fixtures.
+- Follow the project's established conventions.
+- Avoid excessive page-object abstractions.
+- Avoid unnecessary helper functions that obscure test behavior.
+- Avoid building generic utilities for one-off scenarios.
+- Do not introduce additional dependencies without a clear benefit.
+- Keep test setup proportional to the functionality being tested.
+
+Tests should be easy for another developer or coding agent to understand and maintain.
+
+## 14. Workflow for Every Feature Change
+
+Before adding Playwright tests:
+
+1. Inspect existing Playwright configuration and tests.
+2. Understand the user-facing behavior being changed.
+3. Identify important workflows and regression risks.
+4. Determine whether browser-level testing adds value beyond existing unit and integration tests.
+5. Check whether existing tests already protect the behavior.
+
+When adding tests:
+
+1. Test only meaningful user-facing behavior.
+2. Use realistic application interactions.
+3. Prefer semantic locators.
+4. Use real backend interactions when integration is part of what is being verified.
+5. Keep test data isolated and deterministic.
+6. Make assertions against meaningful outcomes.
+
+After adding tests:
+
+1. Run the new tests.
+2. Run relevant existing Playwright tests.
+3. Verify that tests can run independently.
+4. Investigate failures rather than masking them.
+5. Report any important workflows that remain unverified.
+
+Do not automatically run the entire browser suite after every trivial code change if a focused test run is sufficient.
+
+## 15. Final Reporting
+
+When completing a feature, briefly report:
+
+- Which user workflows were tested.
+- Why those workflows warranted browser-level testing.
+- Whether real backend integration was exercised or mocked.
+- Which important behaviors remain untested.
+- Any known flaky tests or environmental limitations.
+
+Do not use test count as evidence of application quality.
+
+## Final Rule
+
+**Playwright is for verifying that the application works for real users, not for maximizing automated test coverage.**
+
+Prioritize critical workflows, realistic interactions, meaningful assertions, and reliable execution.
+
+When a browser test does not provide meaningful additional confidence, do not write it.

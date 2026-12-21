@@ -26,6 +26,7 @@ CREATE TABLE notification_preferences (
   collab_email_enabled BOOLEAN NOT NULL DEFAULT TRUE,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  marketing_email_enabled BOOLEAN NOT NULL DEFAULT TRUE,
   UNIQUE (user_id)
 );
 

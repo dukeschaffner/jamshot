@@ -1,0 +1,33 @@
+---
+alwaysApply: true
+---
+
+
+## Overall Testing Strategy
+
+Our goal is confidence in correctness, not maximum test coverage.
+
+Follow these principles for all code changes:
+
+1. **Test what matters.** Prioritize business logic, critical workflows, data integrity, permissions, API contracts, and realistic regression risks. Do not write tests simply because code was added or changed.
+
+2. **Choose the right testing level.**
+   - Unit tests: isolated business logic and complex calculations.
+   - Integration tests: interactions between components, APIs, databases, and external dependencies.
+   - Playwright: critical user-facing workflows and end-to-end behavior.
+
+3. **Avoid redundant testing.** Do not test the same behavior at multiple levels unless each level provides meaningful additional confidence.
+
+4. **Optimize for test quality.** Every test must verify meaningful expected behavior and be capable of catching a realistic defect. Avoid superficial assertions, excessive mocking, implementation-specific tests, and arbitrary coverage targets.
+
+5. **Keep tests maintainable.** Prefer fewer, deterministic, independent tests over large, brittle suites that create unnecessary maintenance overhead.
+
+6. **Investigate failures.** Never weaken assertions, introduce arbitrary delays, or modify expected outcomes simply to make tests pass. Identify and address the underlying problem.
+
+7. **Don't over-test.** If a change is trivial or existing tests already provide sufficient confidence, additional tests may not be warranted. Explain the reasoning when appropriate.
+
+8. **Verify before declaring success.** Run relevant tests, inspect failures, and report what was verified and what remains uncertain.
+
+Before implementing tests, consult `TESTING.md` and/or `PLAYWRIGHT.md` as applicable.
+
+**Final principle: Every test must earn its place by meaningfully reducing the risk of an undetected defect.**

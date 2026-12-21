@@ -1,0 +1,251 @@
+---
+description: when creating unit tests
+alwaysApply: false
+---
+# Testing Standards & Guidelines
+
+## Core Philosophy
+
+Tests exist to catch meaningful bugs and provide confidence that the application behaves correctly.
+
+Test quality is more important than test quantity. Code coverage, test count, and having a test for every function are not goals in themselves.
+
+A test is valuable when it verifies an important expected behavior and would catch a realistic regression.
+
+Do not generate tests simply because code was added or changed.
+
+## 1. Decide What Deserves Testing
+
+Before writing tests, identify the meaningful behaviors, business rules, invariants, and potential failure scenarios affected by the change.
+
+Prioritize testing:
+
+- Business logic and domain rules.
+- Authorization, authentication, and permission boundaries.
+- Data integrity and database operations.
+- Financial calculations and other calculations where correctness matters.
+- State transitions and lifecycle management.
+- API contracts, validation, and error handling.
+- Concurrency, race conditions, and transactional behavior.
+- Critical user workflows.
+- Known bug fixes, with regression tests that reproduce the original bug.
+
+Generally avoid writing tests for:
+
+- Trivial getters, setters, and property accessors.
+- Simple functions with no meaningful branching or business logic.
+- Framework functionality that is already well-tested.
+- Tests that merely verify an implementation detail.
+- Tests that duplicate existing coverage.
+- Every possible combination of inputs without a meaningful reason.
+- Code where the expected behavior is obvious and the consequences of failure are negligible.
+
+When deciding whether a test is worthwhile, ask:
+
+1. What realistic bug would this test catch?
+2. Would that bug have a meaningful impact?
+3. Does this test independently verify expected behavior?
+4. Would this test still be valid after a reasonable refactor?
+
+If there is no compelling answer, do not write the test.
+
+## 2. Establish Expected Behavior Before Testing
+
+Never derive expected behavior exclusively from the implementation being tested.
+
+Use the following sources, in order of preference:
+
+1. Explicit product requirements and acceptance criteria.
+2. Documented business rules and architectural constraints.
+3. Existing API contracts and established domain behavior.
+4. Existing behavior that must be preserved.
+
+If expected behavior is ambiguous, investigate the surrounding code and documentation. Do not invent requirements or blindly encode potentially incorrect existing behavior.
+
+If ambiguity materially affects correctness, flag it rather than silently making assumptions.
+
+## 3. Write Behavioral Tests, Not Implementation Tests
+
+Tests should validate observable behavior rather than internal implementation details.
+
+Prefer:
+- Verifying the correct result of an operation.
+- Verifying that unauthorized actions are rejected.
+- Verifying that persisted state is correct.
+- Verifying that invalid operations leave state unchanged.
+- Verifying that related entities maintain their required relationships.
+- Verifying meaningful error conditions.
+
+Avoid:
+- Verifying that a particular private function was called.
+- Verifying internal variable values.
+- Verifying exact implementation sequences when order is not part of the contract.
+- Excessive mocking that makes the test independent of the behavior it is supposed to verify.
+- Assertions that merely check that a value exists or an object is truthy when more meaningful assertions are possible.
+
+## 4. Assertions Must Actually Prove Something
+
+Every test must contain meaningful assertions about expected behavior.
+
+Bad:
+```javascript
+expect(result).toBeDefined();
+expect(result).toBeTruthy();
+```
+
+Better:
+```javascript
+expect(result.discountedPrice).toBe(90);
+expect(result.appliedDiscount).toBe(10);
+```
+
+The second example is only appropriate if those values are actual requirements.
+
+Additional requirements:
+
+- Assert the important consequences of an operation, not just its return value.
+- Verify database state when persistence is part of the behavior.
+- Verify that rejected operations do not cause unintended side effects.
+- Avoid overly broad snapshots that can change without meaningful behavioral differences.
+- Never weaken assertions simply to make a failing test pass.
+
+## 5. Use the Right Testing Level
+
+Choose the lowest testing level that provides meaningful confidence, but do not sacrifice realism to make tests easier.
+
+### Unit Tests
+Use for isolated business logic, calculations, transformations, validation rules, and complex conditional behavior.
+
+Keep them focused and deterministic.
+
+### Integration Tests
+Use when correctness depends on interactions between components, database operations, external interfaces, transactions, or framework behavior.
+
+Prefer real implementations of important dependencies when practical. Use controlled test doubles for external services where appropriate.
+
+### API / Contract Tests
+Verify request validation, authentication, authorization, response structures, status codes, and important error conditions.
+
+### End-to-End Tests
+Reserve for critical user journeys and workflows where the combined behavior of multiple systems matters.
+
+Do not automatically create all four testing levels for every feature.
+
+## 6. Mocking Guidelines
+
+Mocking is a tool, not a default testing strategy.
+
+- Avoid mocking the exact behavior you intend to verify.
+- Do not mock internal functions merely to make tests easier.
+- Prefer real domain logic and real database behavior in integration tests.
+- Mock external services, third-party APIs, and nondeterministic dependencies when appropriate.
+- Avoid assertions that only prove a mock was called without verifying a meaningful outcome.
+- Ensure mocked responses accurately represent the real dependency's contract.
+
+If a test mocks nearly every dependency, reconsider whether it provides meaningful confidence.
+
+## 7. Edge Cases and Negative Testing
+
+Prioritize edge cases that represent realistic failure modes or important business boundaries.
+
+Consider:
+- Missing, malformed, or invalid inputs.
+- Boundary values.
+- Unauthorized access.
+- Missing or deleted resources.
+- Duplicate operations.
+- Partial failures.
+- Unexpected dependency responses.
+- Invalid state transitions.
+- Concurrent modifications.
+- Retry and idempotency behavior.
+
+Do not exhaustively test arbitrary inputs without a reason. Focus on cases that could cause incorrect behavior, data corruption, security issues, or meaningful user-facing failures.
+
+## 8. Regression Testing
+
+When fixing a bug:
+
+1. Understand the original failure.
+2. Identify the underlying cause.
+3. Write a regression test that reproduces the incorrect behavior.
+4. Confirm that the test fails against the original behavior when practical.
+5. Implement the fix.
+6. Confirm that the regression test passes.
+
+The test should protect against the underlying failure, not merely assert that the new implementation returns a particular value.
+
+## 9. Test Independence and Maintainability
+
+Tests should:
+
+- Be deterministic and repeatable.
+- Avoid depending on execution order.
+- Clean up resources and state they create.
+- Avoid relying on production data or external services.
+- Be understandable without extensive investigation.
+- Test one coherent behavior at a time.
+- Avoid unnecessary duplication.
+- Remain valid across reasonable internal refactoring.
+
+Do not introduce complicated test infrastructure for a small amount of low-value coverage.
+
+## 10. Validate Test Quality
+
+Before considering a test complete, ask:
+
+- Would this test fail if the behavior it protects were broken?
+- Does it verify the actual requirement?
+- Could it pass while the feature is functionally incorrect?
+- Is it testing real behavior or just mocking implementation details?
+- Is the expected result independently justified?
+- Is the test worth the ongoing maintenance cost?
+
+Where appropriate, use mutation testing or deliberate fault injection to determine whether important tests catch realistic defects.
+
+Do not introduce mutation testing infrastructure for every trivial change.
+
+## 11. Workflow for Every Code Change
+
+Before writing tests:
+
+1. Inspect the relevant existing code and tests.
+2. Understand the requirements and expected behavior.
+3. Identify meaningful regression risks.
+4. Determine which testing level is appropriate.
+5. Identify existing tests that already cover the behavior.
+
+When writing tests:
+
+1. Write only tests that provide meaningful additional confidence.
+2. Prefer a small number of strong tests over many superficial tests.
+3. Reuse existing testing conventions and infrastructure.
+4. Avoid unrelated test refactoring or infrastructure changes.
+
+After writing tests:
+
+1. Run the new tests.
+2. Run relevant existing tests.
+3. Investigate failures rather than blindly changing assertions.
+4. Check for unintended side effects.
+5. Report any important behaviors that remain unverified.
+
+## 12. Final Reporting
+
+When completing a change, briefly report:
+
+- What meaningful behaviors were tested.
+- What testing levels were used.
+- Which important regression risks are covered.
+- What was not tested and why.
+- Any remaining uncertainty or limitations.
+
+Do not report coverage percentages or test counts as evidence of quality without explaining what they actually establish.
+
+## Final Rule
+
+**Optimize for confidence in correctness, not for test coverage.**
+
+A codebase with fewer, carefully designed tests that catch meaningful defects is preferable to one with hundreds of superficial tests that create maintenance overhead and false confidence.
+
+If a test does not meaningfully reduce the risk of a bug going undetected, do not write it.

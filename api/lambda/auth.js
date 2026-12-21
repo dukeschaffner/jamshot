@@ -5,6 +5,7 @@ import pool from './src/config/db.js';
 import bcrypt from 'bcryptjs';
 import { sendVerificationEmail as sendLegacyVerificationEmail, sendPasswordResetEmail as sendLegacyPasswordResetEmail } from './src/utils/emailService.js';
 import { logDevEmailLink } from './src/utils/devEmailLog.js';
+import { getAuthApiBaseUrl } from './src/config/authBaseUrl.js';
 import { validateDateOfBirth } from '@sterio/validation-utils';
 
 /**
@@ -68,7 +69,7 @@ const sendResetPassword = async ({ user, url, token }, request) => {
   }
 };
 
-const baseUrl = process.env.NODE_ENV === 'dev' ? 'http://localhost:5002/api' : process.env.API_URL;
+const baseUrl = getAuthApiBaseUrl();
 
 
 export const auth = betterAuth({
@@ -83,6 +84,7 @@ export const auth = betterAuth({
 		'https://api.sterio.fm', // API (both environments)
     'http://localhost:3000', // local development UI
     'http://localhost:3002', // local development admin
+    ...(process.env.FRONTEND_URL ? [process.env.FRONTEND_URL] : []),
 	],
   logger: {
     level: 'debug',
