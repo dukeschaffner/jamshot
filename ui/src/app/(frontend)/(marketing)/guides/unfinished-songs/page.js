@@ -6,8 +6,8 @@ export const metadata = buildPageMetadata(
   {
     title: "What to Do With Unfinished Songs and Music Ideas",
     seo: {
-      metaTitle: "What to Do With Unfinished Songs and Music Ideas | Sterio.fm",
-      metaDescription: "Learn what to do with unfinished songs, rough demos, hooks, beats, riffs, and music ideas so they can become real collaborations.",
+      metaTitle: "What to Do With Unfinished Songs and Music Ideas | Sterio",
+      metaDescription: "Got a folder full of rough demos, hooks and half-finished beats? Here's how to turn unfinished songs into real collaborations instead of letting them die.",
       ogImage: "https://images.unsplash.com/photo-1579017308347-e53e0d2fc5e9?w=1400&auto=format&fit=crop&q=80",
       ogImageAlt: "Songwriting notebook and guitar for unfinished song ideas",
       noIndex: false,
@@ -20,6 +20,7 @@ export default function Page() {
   return (
     <MarketingLayout>
       <MarketingArticle
+        cover="/marketing/rob-studio.jpg"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Song ideas"

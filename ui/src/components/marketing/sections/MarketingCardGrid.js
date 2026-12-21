@@ -63,6 +63,13 @@ export default function MarketingCardGrid({
                 <h3>{card.title}</h3>
                 {card.role && <p className={styles.role}>{card.role}</p>}
                 {card.text && <p>{card.text}</p>}
+                {card.links && <div className={styles.socialLinks}>
+                  {card.links.map(({ platform, href, icon: Icon }) => (
+                    <a key={platform} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${card.title} on ${platform}`} title={`${card.title} on ${platform}`}>
+                      <Icon size={18} aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>}
               </article>
             );
           }
@@ -74,6 +81,7 @@ export default function MarketingCardGrid({
                 data-reveal
                 key={card.title}
               >
+                {card.featured && card.image && <img className={styles.featuredCover} src={card.image} alt={card.imageAlt || ''} loading="lazy" />}
                 {card.meta && <p className={styles.guideMeta}>{card.meta}</p>}
                 <h2>
                   {card.href ? <Link href={card.href}>{card.title}</Link> : card.title}
@@ -90,6 +98,7 @@ export default function MarketingCardGrid({
 
           return (
             <article className={`${styles.beliefCard} ${reveal}`} data-reveal key={card.title}>
+              {card.illustration && <div className={styles.beliefArt} aria-hidden="true">{card.illustration}</div>}
               <h3>{card.title}</h3>
               {card.text && <p>{card.text}</p>}
             </article>

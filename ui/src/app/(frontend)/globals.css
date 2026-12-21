@@ -29,6 +29,13 @@
 
 /* #endregion */
 
+@media (prefers-reduced-motion: no-preference) {
+  html,
+  .main-content {
+    scroll-behavior: smooth;
+  }
+}
+
 /* #region CSS Variables */
 body {
   --p1: #e4a794;

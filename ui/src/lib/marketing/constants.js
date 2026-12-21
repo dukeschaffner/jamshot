@@ -8,6 +8,7 @@ export const MARKETING_ROUTE_SLUGS = [
   'guides/collaborate-on-music-online-without-same-daw',
   'guides/find-musicians-to-collaborate-with',
   'plugin',
+  'pricing',
 ]
 
 export const DEDICATED_MARKETING_PATHS = [
@@ -20,6 +21,7 @@ export const DEDICATED_MARKETING_PATHS = [
   '/guides/collaborate-on-music-online-without-same-daw',
   '/guides/find-musicians-to-collaborate-with',
   '/plugin',
+  '/pricing',
 ]
 
 /** Routes that always render marketing pages, regardless of auth. */
@@ -49,6 +51,7 @@ export const MARKETING_NAV = [
   { href: '/about', label: 'About' },
   { href: '/guides', label: 'Guides' },
   { href: '/plugin', label: 'Plugin' },
+  { href: '/pricing', label: 'Pricing' },
 ]
 
 export const MARKETING_FOOTER = [

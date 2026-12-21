@@ -6,8 +6,8 @@ export const metadata = buildPageMetadata(
   {
     title: "How to Find Musicians to Collaborate With Online",
     seo: {
-      metaTitle: "How to Find Musicians to Collaborate With Online | Sterio.fm",
-      metaDescription: "Learn how to find musicians to collaborate with online, start stronger song ideas, and build remote music collaborations that keep moving.",
+      metaTitle: "How to Find Musicians to Collaborate With Online | Sterio",
+      metaDescription: "Where to find musicians to collaborate with online, how to start with a stronger song idea, and how to keep a remote collab moving.",
       ogImage: "https://images.unsplash.com/photo-1782491535681-757ca754fe69?q=80&w=1400&auto=format&fit=crop",
       ogImageAlt: "Musicians collaborating in a recording studio with laptops and audio gear",
       noIndex: false,
@@ -20,6 +20,7 @@ export default function Page() {
   return (
     <MarketingLayout>
       <MarketingArticle
+        cover="/marketing/studio-collaboration.webp"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Collaboration"

@@ -1,0 +1,153 @@
+.walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: stretch;
+  gap: clamp(32px, 5vw, 76px);
+  padding: 80px clamp(20px, 5vw, 72px);
+  background: #f7f1e8;
+  scroll-margin-top: 5rem;
+}
+.eyebrow { margin:0 0 12px; color:#24734d; font-size:.78rem; font-weight:800; text-transform:uppercase; }
+.walkthrough h2,.studioBand h2 { margin:0 0 18px; font-size:2.3rem; line-height:1.1; }
+.intro,.tutorialCopy > p:last-child,.studioBand p:not(.eyebrow) { color:#496055; line-height:1.65; }
+.steps { display:grid; gap:12px; margin-top:28px; }
+.step { display:grid; grid-template-columns:44px minmax(0,1fr); gap:16px; padding:20px; background:#fff; border:1px solid #d9e7de; border-radius:8px; }
+.step > span { display:grid; place-items:center; width:44px; height:44px; border-radius:8px; background:#dff3e7; color:#216745; font-weight:800; }
+.step h3 { margin:0 0 7px; font-size:1.12rem; }
+.step p { margin:0; color:#496055; line-height:1.55; }
+.tutorial { min-width:0; display:flex; flex-direction:column; align-items:center; }
+.tutorialCopy { width:min(100%, 420px); }
+.tutorialCopy h2 { font-size:1.5rem; margin-bottom:16px; }
+.tutorial :global(figure) { width:min(100%,420px); margin:0; }
+.tutorial :global(figcaption) { text-align:left; line-height:1.5; }
+.studioBand { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(32px,5vw,76px); align-items:center; padding:72px clamp(20px,5vw,72px); background:#213d35; color:#f4f8f4; }
+.studioBand img { width:100%; height:360px; object-fit:cover; object-position:center 60%; border-radius:8px; }
+.studioBand > div { max-width:55ch; }
+@media (max-width: 760px) {
+  .walkthrough,.studioBand { grid-template-columns:1fr; gap:36px; padding:52px 20px; }
+  .walkthrough h2,.studioBand h2 { font-size:1.9rem; }
+  .studioBand img { height:260px; }
+}
+
+.installers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 1rem;
+  scroll-margin-top: 6rem;
+}
+
+
+.installers .downloadButton, .walkthroughButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 46px;
+  padding: .65rem 1rem;
+  box-sizing: border-box;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 650;
+}
+
+.installers .downloadButton {
+  width: 100%;
+  color: #103e30;
+  background: linear-gradient(135deg, #e0f7e9, #a4dfc3);
+  border: 1px solid #77ac94;
+  box-shadow: inset 0 1px 0 #ffffffb3, 0 2px 5px #153e2b12;
+}
+
+.installers > div > p {
+  margin: .6rem .4rem 0;
+  font-size: .91rem;
+  line-height: 1.5;
+}
+
+.walkthroughButton {
+  background: white;
+  color: #274637;
+  border: 1px solid #bdccc3;
+}
+
+.downloadButton:hover, .walkthroughButton:hover {
+  filter: brightness(.96);
+}
+
+.downloadButton:focus-visible, .walkthroughButton:focus-visible {
+  outline: 3px solid #23744c;
+  outline-offset: 4px;
+}
+
+
+.step {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #cedbd3;
+  border-radius: 0;
+  padding: 1.25rem 0;
+}
+
+.step > span {
+  border-radius: 50%;
+  background: #e1ebe5;
+  font-variant-numeric: tabular-nums;
+}
+
+.studioBand img { border-radius: 20px; }
+
+.walkthroughSteps {
+  display: flex;
+  flex-direction: column;
+}
+
+.guideCard {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 9rem;
+  margin-top: 1rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  color: white;
+  background: #172e25;
+  border-radius: 1rem;
+  text-decoration: none;
+}
+
+.guideCard img, .guideCard::before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.guideCard img {
+  object-fit: cover;
+  object-position: center 42%;
+  z-index: -2;
+}
+
+.guideCard::before {
+  content: "";
+  background: linear-gradient(0deg, #08190ff2, #08190f33);
+  z-index: -1;
+}
+
+.guideCard strong { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+.guideCard:hover strong { text-decoration: underline; }
+.studioBand .eyebrow, .studioBand a { color: #ace7c8; }
+.studioBand p:not(.eyebrow) { color: #d5e4db; }
+.studioBand a { font-weight: 700; }
+
+@media (max-width: 760px) {
+  .guideCard { flex: auto; }
+}
+
+.walkthrough + section { background: #e1ede6; }
+.studioBand + section { background: linear-gradient(120deg, #efe2d7, #f4eee5 65%); }
+.downloadButton:focus-visible, .walkthroughButton:focus-visible { outline-color: #aff6cc; }

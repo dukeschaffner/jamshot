@@ -11,6 +11,7 @@ const MARKETING_SITEMAP_SLUGS = [
   'guides/collaborate-on-music-online-without-same-daw',
   'guides/find-musicians-to-collaborate-with',
   'plugin',
+  'pricing',
 ];
 
 function sitemapPriority(slug) {

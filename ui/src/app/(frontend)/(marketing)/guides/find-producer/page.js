@@ -7,8 +7,8 @@ export const metadata = buildPageMetadata(
   {
     title: "How to Find a Music Producer to Collaborate With Online",
     seo: {
-      metaTitle: "How to Find a Music Producer Online | Sterio.fm",
-      metaDescription: "A practical guide for artists who want to find a music producer online, test creative chemistry, and start better remote music collaborations.",
+      metaTitle: "How to Find the Right Music Producer Online | Sterio",
+      metaDescription: "A practical guide for artists looking for a producer online: where to look, how to test creative chemistry, and how to start a remote collab that works.",
       ogImage: "https://cdn.sterio.fm/images/static/meta-link-logo.png",
       ogImageAlt: "Sterio guide for finding a producer online",
       noIndex: false,
@@ -26,6 +26,7 @@ export default function Page() {
         data={{"@type": "Article", "author": {"name": "Sterio.fm", "@type": "Organization"}, "@context": "https://schema.org", "headline": "How to Find a Music Producer to Collaborate With Online", "description": "A practical guide for artists looking for online music producers.", "mainEntityOfPage": "https://sterio.fm/guides/find-producer"}}
       />
       <MarketingArticle
+        cover="/marketing/studio-session.webp"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Collaboration"
