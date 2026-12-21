@@ -6,8 +6,8 @@ export const metadata = buildPageMetadata(
   {
     title: "Best Ways to Share Music Projects With Other Musicians",
     seo: {
-      metaTitle: "Best Ways to Share Music Projects With Other Musicians | Sterio.fm",
-      metaDescription: "Compare the best ways to share music projects for collaboration, including stems, cloud folders, DAW sessions, Discord, and idea-first workflows.",
+      metaTitle: "Best Ways to Share Music Projects for Collabs | Sterio",
+      metaDescription: "Stems, cloud folders, DAW sessions, Discord or idea-first platforms? Compare the best ways to share music projects with your collaborators.",
       ogImage: "https://images.unsplash.com/photo-1617994452722-4145e196248b?w=1400&auto=format&fit=crop&q=80",
       ogImageAlt: "Audio waveform and music project files on a laptop for collaboration",
       noIndex: false,
@@ -20,6 +20,7 @@ export default function Page() {
   return (
     <MarketingLayout>
       <MarketingArticle
+        cover="/marketing/studio-collaboration.webp"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Workflow"

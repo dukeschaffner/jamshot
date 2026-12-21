@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import MarketingAuthAction from '@/components/marketing/MarketingAuthAction';
+import MarketingSocialLinks from '@/components/marketing/MarketingSocialLinks';
 import { resolveMarketingAsset } from '@/lib/marketing/constants';
 import styles from '../MarketingSite.module.css';
 
@@ -63,6 +64,16 @@ export default function MarketingCardGrid({
                 <h3>{card.title}</h3>
                 {card.role && <p className={styles.role}>{card.role}</p>}
                 {card.text && <p>{card.text}</p>}
+                {card.links && (
+                  <MarketingSocialLinks
+                    name={card.title}
+                    links={card.links.map(({ platform, href, icon: Icon }) => ({
+                      platform,
+                      href,
+                      icon: <Icon size={18} aria-hidden="true" />,
+                    }))}
+                  />
+                )}
               </article>
             );
           }
@@ -74,6 +85,7 @@ export default function MarketingCardGrid({
                 data-reveal
                 key={card.title}
               >
+                {card.featured && card.image && <img className={styles.featuredCover} src={card.image} alt={card.imageAlt || ''} loading="lazy" />}
                 {card.meta && <p className={styles.guideMeta}>{card.meta}</p>}
                 <h2>
                   {card.href ? <Link href={card.href}>{card.title}</Link> : card.title}
@@ -90,6 +102,7 @@ export default function MarketingCardGrid({
 
           return (
             <article className={`${styles.beliefCard} ${reveal}`} data-reveal key={card.title}>
+              {card.illustration && <div className={styles.beliefArt} aria-hidden="true">{card.illustration}</div>}
               <h3>{card.title}</h3>
               {card.text && <p>{card.text}</p>}
             </article>

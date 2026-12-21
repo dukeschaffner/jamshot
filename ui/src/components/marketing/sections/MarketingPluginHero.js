@@ -10,15 +10,20 @@ export default function MarketingPluginHero({
   imageAlt,
   caption,
   actions = [],
+  children,
+  headingLevel = 'h1',
+  captionLabel = 'Important setup note:',
 }) {
   const reveal = `${styles.reveal} marketing-reveal`;
+  const Heading = headingLevel === 'h2' ? 'h2' : 'h1';
 
   return (
     <section className={`${styles.pluginHero} ${styles.sectionPad}`}>
       <div className={`${styles.pluginHeroCopy} ${reveal}`} data-reveal>
         {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-        <h1>{headline}</h1>
+        <Heading className={styles.pluginHeroHeading}>{headline}</Heading>
         {subhead && <p>{subhead}</p>}
+        {children}
         {actions.length > 0 && (
           <div className={styles.centeredActions}>
             {actions.map((action) => (
@@ -31,7 +36,7 @@ export default function MarketingPluginHero({
         <img src={resolveMarketingAsset(image)} alt={imageAlt} />
         {caption && (
           <figcaption>
-            <strong>Important setup note:</strong> {caption}
+            {captionLabel && <strong>{captionLabel} </strong>}{caption}
           </figcaption>
         )}
       </figure>

@@ -9,11 +9,15 @@ export default function MarketingHero({
   actions = [],
   stats = [],
   showPhoneMock = true,
+  phoneMockProps,
 }) {
   const reveal = `${styles.reveal} marketing-reveal`;
 
   return (
     <section className={`${styles.hero} ${styles.sectionPad}`}>
+      <div className={styles.heroBackdrop} aria-hidden="true">
+        <div className={styles.heroBackdropImage} />
+      </div>
       <div className={`${styles.heroCopy} ${reveal}`} data-reveal>
         {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
         <h1>{headline}</h1>
@@ -41,7 +45,7 @@ export default function MarketingHero({
           data-reveal
           aria-label="Mock interface showing a Sterio collaboration thread"
         >
-          <HeroPhoneMock />
+          <HeroPhoneMock {...phoneMockProps} />
         </div>
       )}
     </section>

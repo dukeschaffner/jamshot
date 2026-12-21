@@ -7,8 +7,8 @@ export const metadata = buildPageMetadata(
   {
     title: "How to keep long-distance collabs from dying in your inbox",
     seo: {
-      metaTitle: "How to Keep Long-Distance Music Collabs Moving ",
-      metaDescription: "Long-distance collabs die in inboxes every day. Here's how to keep the momentum alive when your collaborators are in different cities.",
+      metaTitle: "How to Keep Long-Distance Music Collabs Moving | Sterio",
+      metaDescription: "Long-distance collabs usually die from friction, not distance. Here's how to keep ideas moving when your collaborators live in different cities.",
       ogImage: "https://cdn.sterio.fm/images/static/meta-link-logo.png",
       ogImageAlt: "Sterio guide for starting a long-distance music collaboration",
       noIndex: false,
@@ -26,6 +26,7 @@ export default function Page() {
         data={{"@type": "Article", "image": {"url": "https://cdn.sterio.fm/images/static/meta-link-logo.png", "@type": "ImageObject"}, "author": {"url": "https://sterio.fm", "name": "Sterio.fm", "@type": "Organization"}, "@context": "https://schema.org", "headline": "How to keep long-distance collabs from dying in your inbox", "isPartOf": {"url": "https://sterio.fm/guides", "name": "Sterio Blog", "@type": "Blog"}, "keywords": ["music collaboration", "remote music production", "long distance collab", "music co-writing", "Sterio"], "publisher": {"url": "https://sterio.fm", "logo": {"url": "https://cdn.sterio.fm/images/static/meta-link-logo.png", "@type": "ImageObject"}, "name": "Sterio.fm", "@type": "Organization"}, "inLanguage": "en-US", "description": "Long-distance collabs die in inboxes every day. Here's how to keep the momentum alive when your collaborators are in different cities.", "dateModified": "2026-06-19", "datePublished": "2026-06-19", "articleSection": "Collaboration", "mainEntityOfPage": {"@id": "https://sterio.fm/how-to-keep-long-distance-collabs-moving", "@type": "WebPage"}}}
       />
       <MarketingArticle
+        cover="/marketing/rob-studio.jpg"
         backHref="/guides"
         backLabel="Back to Guides"
         meta="Remote sessions"

@@ -8,6 +8,7 @@ export const MARKETING_ROUTE_SLUGS = [
   'guides/collaborate-on-music-online-without-same-daw',
   'guides/find-musicians-to-collaborate-with',
   'plugin',
+  'pricing',
 ]
 
 export const DEDICATED_MARKETING_PATHS = [
@@ -20,6 +21,7 @@ export const DEDICATED_MARKETING_PATHS = [
   '/guides/collaborate-on-music-online-without-same-daw',
   '/guides/find-musicians-to-collaborate-with',
   '/plugin',
+  '/pricing',
 ]
 
 /** Routes that always render marketing pages, regardless of auth. */
@@ -49,6 +51,7 @@ export const MARKETING_NAV = [
   { href: '/about', label: 'About' },
   { href: '/guides', label: 'Guides' },
   { href: '/plugin', label: 'Plugin' },
+  { href: '/pricing', label: 'Pricing' },
 ]
 
 export const MARKETING_FOOTER = [
@@ -58,6 +61,9 @@ export const MARKETING_FOOTER = [
   { href: '/privacy', label: 'Privacy Policy' },
   { href: '/terms', label: 'Terms of Service' },
 ]
+
+/** Track featured in the homepage hero mock (robstone's "clean guitar echoes"); must stay public. */
+export const FEATURED_TRACK_GUID = '432c763c-c51a-43af-9a7b-5dd14090b623'
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://sterio.fm'
 
